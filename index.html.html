@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+&#x20;   <meta charset="UTF-8">
+
+&#x20;   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+&#x20;   <meta name="theme-color" content="#06b6d4"/>
+
+&#x20;   <title>Dr. Nelson Reyes - Tarjeta de Presentación Digital</title>
+
+&#x20;   
+
+&#x20;   <script src="https://cdn.tailwindcss.com"></script>
+
+&#x20;   <link rel="preconnect" href="https://fonts.googleapis.com">
+
+&#x20;   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+&#x20;   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\&display=swap" rel="stylesheet">
+
+&#x20;   <script src="https://unpkg.com/lucide@latest"></script>
+
+&#x20;   <!-- Librería para generar el código QR -->
+
+&#x20;   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+
+&#x20;   <style>
+
+&#x20;       body { font-family: 'Inter', sans-serif; }
+
+&#x20;       /\* Animaciones para la entrada de elementos \*/
+
+&#x20;       @keyframes fadeInUp {
+
+&#x20;           from { opacity: 0; transform: translateY(20px); }
+
+&#x20;           to { opacity: 1; transform: translateY(0); }
+
+&#x20;       }
+
+&#x20;       /\* Animación para el borde con destello \*/
+
+&#x20;       @keyframes rotate {
+
+&#x20;           to { transform: rotate(360deg); }
+
+&#x20;       }
+
+&#x20;       .animated-border-glow {
+
+&#x20;           position: relative;
+
+&#x20;           padding: 3px; /\* Grosor del borde \*/
+
+&#x20;           overflow: hidden;
+
+&#x20;       }
+
+&#x20;       .animated-border-glow::before {
+
+&#x20;           content: '';
+
+&#x20;           position: absolute;
+
+&#x20;           inset: 0;
+
+&#x20;           z-index: 0; /\* Detrás de la imagen \*/
+
+&#x20;           border-radius: inherit; /\* Hereda la forma circular \*/
+
+&#x20;           background: conic-gradient(from 180deg, #06b6d4, #a5f3fc, #06b6d4);
+
+&#x20;           animation: rotate 3s linear infinite;
+
+&#x20;       }
+
+&#x20;       .animated-border-glow > \* {
+
+&#x20;           position: relative;
+
+&#x20;           z-index: 1; /\* Imagen por encima del brillo \*/
+
+&#x20;       }
+
+
+
+&#x20;       .fade-in-up {
+
+&#x20;           opacity: 0; /\* Inicia invisible \*/
+
+&#x20;           animation: fadeInUp 0.6s ease-out forwards;
+
+&#x20;       }
+
+&#x20;       .modal-content {
+
+&#x20;           transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+&#x20;       }
+
+&#x20;   </style>
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-slate-200 flex items-center justify-center min-h-screen sm:p-4">
+
+
+
+&#x20;   <!-- Contenedor principal de la tarjeta -->
+
+&#x20;   <div class="w-full max-w-sm bg-white sm:rounded-2xl sm:shadow-xl p-6 md:p-8">
+
+&#x20;       
+
+&#x20;       <!-- Sección del Perfil -->
+
+&#x20;       <header class="flex flex-col items-center text-center">
+
+&#x20;           <div class="relative fade-in-up w-32 h-32" style="animation-delay: 100ms;">
+
+&#x20;               <div class="w-full h-full rounded-full animated-border-glow">
+
+&#x20;                   <img 
+
+&#x20;                       src="https://i.postimg.cc/zfNsGRr8/Captura-de-pantalla-2025-10-07-093732.png" 
+
+&#x20;                       alt="Foto de perfil del Dr. Nelson Reyes" 
+
+&#x20;                       class="w-full h-full rounded-full object-cover"
+
+&#x20;                       onerror="this.onerror=null; this.src='https://placehold.co/128x128/06B6D4/FFFFFF?text=NR';"
+
+&#x20;                   >
+
+&#x20;               </div>
+
+&#x20;               <span class="absolute bottom-1 right-1 bg-cyan-500 p-1.5 rounded-full border-2 border-white z-10">
+
+&#x20;                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+
+&#x20;               </span>
+
+&#x20;           </div>
+
+&#x20;           <h1 class="text-3xl font-bold text-slate-800 mt-4 fade-in-up" style="animation-delay: 200ms;">Dr. Nelson Reyes</h1>
+
+&#x20;           <p class="text-cyan-600 font-medium text-lg fade-in-up" style="animation-delay: 300ms;">Odontólogo General \& Estética Dental</p>
+
+&#x20;           <p class="text-slate-500 mt-3 text-sm max-w-xs fade-in-up" style="animation-delay: 400ms;">
+
+&#x20;               Apasionada por crear sonrisas saludables y radiantes. Más de 8 años de experiencia en tratamientos estéticos y preventivos.
+
+&#x20;           </p>
+
+&#x20;       </header>
+
+
+
+&#x20;       <!-- Redes Sociales -->
+
+&#x20;       <section class="flex justify-center gap-4 mt-6 fade-in-up" style="animation-delay: 500ms;">
+
+&#x20;            <a href="https://facebook.com/tu-perfil" target="\_blank" class="p-3 bg-slate-100 text-slate-600 rounded-full hover:bg-cyan-100 hover:text-cyan-600 transition-all duration-300"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+
+&#x20;            <a href="https://instagram.com/tu-perfil" target="\_blank" class="p-3 bg-slate-100 text-slate-600 rounded-full hover:bg-cyan-100 hover:text-cyan-600 transition-all duration-300"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+
+&#x20;            <a href="https://wa.me/593454756789" target="\_blank" class="p-3 bg-slate-100 text-slate-600 rounded-full hover:bg-green-100 hover:text-green-600 transition-all duration-300">
+
+&#x20;                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="w-5 h-5">
+
+&#x20;                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+
+&#x20;                </svg>
+
+&#x20;            </a>
+
+&#x20;       </section>
+
+
+
+&#x20;       <!-- Sección de Información de Contacto -->
+
+&#x20;       <main class="mt-6 space-y-3 fade-in-up" style="animation-delay: 600ms;">
+
+&#x20;           <a href="tel:+593454756789" class="flex items-center p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors duration-200">
+
+&#x20;               <i data-lucide="phone" class="w-5 h-5 text-cyan-500"></i><span class="ml-4 text-slate-700 font-medium">+593 454 756 789</span>
+
+&#x20;           </a>
+
+&#x20;           <a href="mailto:isabela.rojas@clinicadental.com" class="flex items-center p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors duration-200">
+
+&#x20;               <i data-lucide="mail" class="w-5 h-5 text-cyan-500"></i><span class="ml-4 text-slate-700 font-medium">isabela.rojas@clinicadental.com</span>
+
+&#x20;           </a>
+
+&#x20;           <a href="https://maps.google.com/?q=Consultorio+Dental,+Av+Principal+123" target="\_blank" class="flex items-center p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors duration-200">
+
+&#x20;               <i data-lucide="map-pin" class="w-5 h-5 text-cyan-500"></i><span class="ml-4 text-slate-700 font-medium">Av. Principal 123, Loja</span>
+
+&#x20;           </a>
+
+&#x20;       </main>
+
+
+
+&#x20;       <!-- Botones de Acción -->
+
+&#x20;       <footer class="mt-8 flex flex-col gap-4 fade-in-up" style="animation-delay: 700ms;">
+
+&#x20;           <button id="services-btn" class="flex items-center justify-center w-full bg-white text-cyan-600 font-bold py-3 px-4 rounded-lg border-2 border-cyan-500 hover:bg-cyan-50 transition-all duration-200 hover:scale-105">
+
+&#x20;               <i data-lucide="briefcase" class="w-5 h-5 mr-3"></i>Nuestros Servicios
+
+&#x20;           </button>
+
+&#x20;           <button id="save-contact-btn" class="flex items-center justify-center w-full bg-cyan-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-cyan-600 transition-all duration-200 hover:scale-105 shadow-md shadow-cyan-500/30">
+
+&#x20;               <i data-lucide="user-plus" class="w-5 h-5 mr-3"></i>Guardar Contacto
+
+&#x20;           </button>
+
+&#x20;           <button id="show-qr-btn" class="flex items-center justify-center w-full bg-slate-800 text-white font-bold py-3 px-4 rounded-lg hover:bg-slate-900 transition-all duration-200 hover:scale-105 shadow-md shadow-slate-800/30">
+
+&#x20;                <i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Compartir / QR
+
+&#x20;           </button>
+
+&#x20;           <button id="show-instructions-btn" class="text-center w-full text-slate-500 font-medium text-sm py-2 hover:text-cyan-600 transition-colors">
+
+&#x20;               ¿Cómo instalar en mi móvil?
+
+&#x20;           </button>
+
+&#x20;       </footer>
+
+&#x20;   </div>
+
+&#x20;   
+
+&#x20;   <!-- MODAL DE SERVICIOS -->
+
+&#x20;   <div id="services-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+
+&#x20;       <div class="modal-content bg-slate-50 rounded-2xl shadow-xl max-w-lg w-full relative scale-95 opacity-0 flex flex-col border-2 border-cyan-500" style="height: 90vh; max-height: 700px;">
+
+&#x20;           <div class="p-6 border-b border-slate-200 flex-shrink-0">
+
+&#x20;               <h2 class="text-2xl font-bold text-slate-800 text-center">Nuestros Servicios</h2>
+
+&#x20;               <p class="text-center text-slate-500 mt-1">Transformamos sonrisas con tecnología y pasión.</p>
+
+&#x20;               <button id="close-services-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+
+&#x20;           </div>
+
+&#x20;           <div class="overflow-y-auto p-6 space-y-6">
+
+&#x20;               <!-- Servicio 1: Blanqueamiento Dental -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://universidadeuropea.com/resources/media/images/que-es-blanqueamiento-dental-1200x630.original.jpg" alt="Blanqueamiento Dental" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Blanqueamiento Dental</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">Recupera el blanco natural de tu sonrisa con nuestro tratamiento láser. Resultados visibles y seguros en una sola sesión.</p>
+
+&#x20;                       <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20el%20Blanqueamiento%20Dental." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Agendar Cita \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <!-- Servicio 2: Diseño de Sonrisa -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK4J\_F9qwtJGxvGSE71HxPxe9a1UHW5SfEOQ\&s" alt="Diseño de Sonrisa" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Diseño de Sonrisa</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">Creamos la sonrisa que siempre soñaste. Analizamos tus rasgos para un resultado armónico y espectacular con carillas de alta estética.</p>
+
+&#x20;                       <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20el%20Diseño%20de%20Sonrisa." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Consultar Ahora \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <!-- Servicio 3: Implantes Dentales -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://odontologo.com.uy/wp-content/uploads/2025/07/implantes-dentales.jpg" alt="Implantes Dentales" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Implantes Dentales</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">La solución definitiva y segura para reemplazar dientes perdidos. Recupera la funcionalidad y estética de tu boca.</p>
+
+&#x20;                        <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20Implantes%20Dentales." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Pedir Información \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <!-- Servicio 4: Ortodoncia Invisible -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://www.clinicacsdental.com/wp-content/uploads/2024/03/brackets-vs-ortodoncia-invisible-2-5.jpg" alt="Ortodoncia Invisible" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Ortodoncia Invisible</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">Alinea tus dientes de forma discreta y cómoda con nuestros alineadores transparentes. Nadie notará que los llevas puestos.</p>
+
+&#x20;                       <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20Ortodoncia%20Invisible." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Ver Opciones \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <!-- Servicio 5: Endodoncia -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://grados.uemc.es/hs-fs/hubfs/Blog/Im%C3%A1genes/render-tratamiento-endodoncia.jpg?width=1000\&height=699\&name=render-tratamiento-endodoncia.jpg" alt="Endodoncia" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Endodoncia</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">Eliminamos el dolor y salvamos tus dientes con tratamientos de conducto avanzados. ¡Conserva tu sonrisa original!</p>
+
+&#x20;                       <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20Endodoncia." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Aliviar Dolor \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <!-- Servicio 6: Periodoncia -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://mydentiss.es/wp-content/uploads/2025/06/periodoncia.webp" alt="Periodoncia" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Periodoncia</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">Cuidamos la base de tu sonrisa. Tratamientos especializados para mantener tus encías sanas y prevenir enfermedades.</p>
+
+&#x20;                       <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20Periodoncia." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Cuidar mis Encías \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;               <!-- Servicio 7: Odontopediatría -->
+
+&#x20;               <div class="bg-white p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-center gap-4">
+
+&#x20;                   <img src="https://www.gaeodontologos.com/wp-content/uploads/2025/01/odontopediatria.jpg" alt="Odontopediatría" class="w-full sm:w-24 h-24 rounded-lg object-cover">
+
+&#x20;                   <div class="text-center sm:text-left">
+
+&#x20;                       <h3 class="font-bold text-slate-800 text-lg">Odontopediatría</h3>
+
+&#x20;                       <p class="text-slate-600 text-sm mt-1">Cuidado dental especializado para los más pequeños en un ambiente amigable y divertido. ¡Creamos hábitos saludables!</p>
+
+&#x20;                       <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20más%20información%20sobre%20Odontopediatría." target="\_blank" class="text-sm font-semibold text-cyan-600 mt-2 inline-block">Cita para mi Hijo/a \&rarr;</a>
+
+&#x20;                   </div>
+
+&#x20;               </div>
+
+&#x20;           </div>
+
+&#x20;           <div class="p-6 border-t border-slate-200 mt-auto flex-shrink-0">
+
+&#x20;                <a href="https://wa.me/593454756789?text=Hola,%20quisiera%20agendar%20una%20cita%20ahora." target="\_blank" class="w-full flex items-center justify-center bg-cyan-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-cyan-600 transition-all duration-200 shadow-md shadow-cyan-500/30">
+
+&#x20;                    <i data-lucide="calendar" class="w-5 h-5 mr-3"></i>Agendar Cita Ahora
+
+&#x20;                </a>
+
+&#x20;           </div>
+
+&#x20;       </div>
+
+&#x20;   </div>
+
+
+
+&#x20;   <!-- MODAL DE INSTRUCCIONES DE INSTALACIÓN -->
+
+&#x20;   <div id="install-instructions-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+
+&#x20;       <div class="modal-content bg-slate-50 rounded-2xl shadow-xl max-w-2xl w-full relative scale-95 opacity-0 overflow-hidden">
+
+&#x20;            <!-- Contenido se inyecta con JS -->
+
+&#x20;       </div>
+
+&#x20;   </div>
+
+&#x20;   
+
+&#x20;   <!-- MODAL DE COMPARTIR Y CÓDIGO QR -->
+
+&#x20;   <div id="qr-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+
+&#x20;       <div class="modal-content bg-slate-50 rounded-2xl shadow-xl max-w-xs w-full relative text-center scale-95 opacity-0 overflow-hidden">
+
+&#x20;           <!-- Header del Modal -->
+
+&#x20;           <div class="bg-cyan-500 p-5">
+
+&#x20;               <h2 class="text-xl font-bold text-white">Compartir Tarjeta</h2>
+
+&#x20;               <button id="close-qr-modal-btn" class="absolute top-3 right-3 text-white/70 hover:text-white transition-colors">
+
+&#x20;                   <i data-lucide="x" class="w-6 h-6"></i>
+
+&#x20;               </button>
+
+&#x20;           </div>
+
+&#x20;           
+
+&#x20;           <div class="p-6">
+
+&#x20;               <div id="qrcode-container" class="flex justify-center p-2 bg-white rounded-lg border-2 border-slate-200">
+
+&#x20;                   <div id="qrcode"></div>
+
+&#x20;               </div>
+
+&#x20;               <p class="text-slate-500 mt-4 text-sm">Escanea este código para abrir mi tarjeta en otro dispositivo.</p>
+
+&#x20;               <button id="native-share-btn" class="mt-6 w-full flex items-center justify-center bg-cyan-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-cyan-600 transition-all duration-200 shadow-md shadow-cyan-500/30">
+
+&#x20;                   <i data-lucide="send" class="w-5 h-5 mr-3"></i>Compartir Ahora
+
+&#x20;               </button>
+
+&#x20;           </div>
+
+&#x20;       </div>
+
+&#x20;   </div>
+
+
+
+&#x20;   <script>
+
+&#x20;       document.addEventListener('DOMContentLoaded', () => {
+
+&#x20;           lucide.createIcons();
+
+
+
+&#x20;           // Lógica PWA (sin cambios)
+
+&#x20;           const manifest = { "name": "Tarjeta Dr. Nelson Reyes", "short\_name": "Dr. Reyes", "start\_url": ".", "display": "standalone", "background\_color": "#f1f5f9", "theme\_color": "#06b6d4", "description": "Tarjeta de presentación digital del Dr. Nelson Reyes.", "icons": \[{ "src": "https://placehold.co/192x192/06B6D4/FFFFFF?text=NR", "sizes": "192x192", "type": "image/png" }, { "src": "https://placehold.co/512x512/06B6D4/FFFFFF?text=NR", "sizes": "512x512", "type": "image/png" }] };
+
+&#x20;           const manifestBlob = new Blob(\[JSON.stringify(manifest)], { type: 'application/json' });
+
+&#x20;           const manifestUrl = URL.createObjectURL(manifestBlob);
+
+&#x20;           const linkManifest = document.createElement('link');
+
+&#x20;           linkManifest.rel = 'manifest';
+
+&#x20;           linkManifest.href = manifestUrl;
+
+&#x20;           document.head.appendChild(linkManifest);
+
+&#x20;           if ('serviceWorker' in navigator) {
+
+&#x20;               const swContent = `self.addEventListener('install', (e) => console.log('SW: Instalado')); self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));`;
+
+&#x20;               const swBlob = new Blob(\[swContent], { type: 'application/javascript' });
+
+&#x20;               const swUrl = URL.createObjectURL(swBlob);
+
+&#x20;               navigator.serviceWorker.register(swUrl).then(() => console.log('SW: Registrado')).catch(error => console.log('SW: Fallo:', error));
+
+&#x20;           }
+
+
+
+&#x20;           // Lógica para Modales
+
+&#x20;           const setupModal = (modalId, openBtnId, closeBtnId) => {
+
+&#x20;               const modal = document.getElementById(modalId);
+
+&#x20;               const openBtn = document.getElementById(openBtnId);
+
+&#x20;               const closeBtn = modal.querySelector(closeBtnId);
+
+&#x20;               const modalContent = modal.querySelector('.modal-content');
+
+
+
+&#x20;               const open = () => {
+
+&#x20;                   modal.classList.remove('hidden');
+
+&#x20;                   setTimeout(() => {
+
+&#x20;                       modalContent.classList.remove('scale-95', 'opacity-0');
+
+&#x20;                   }, 10);
+
+&#x20;               };
+
+&#x20;               const close = () => {
+
+&#x20;                   modalContent.classList.add('scale-95', 'opacity-0');
+
+&#x20;                   setTimeout(() => modal.classList.add('hidden'), 300);
+
+&#x20;               };
+
+
+
+&#x20;               if (openBtn) openBtn.addEventListener('click', open);
+
+&#x20;               if (closeBtn) closeBtn.addEventListener('click', close);
+
+&#x20;               modal.addEventListener('click', (e) => e.target === modal \&\& close());
+
+&#x20;           };
+
+&#x20;           
+
+&#x20;           // Re-poblar el modal de instrucciones antes de inicializarlo
+
+&#x20;           const instructionsModalContent = document.querySelector('#install-instructions-modal .modal-content');
+
+&#x20;           instructionsModalContent.innerHTML = `
+
+&#x20;               <div class="bg-cyan-500 p-5 text-center relative">
+
+&#x20;                   <h2 class="text-xl font-bold text-white">Instalar Aplicación</h2>
+
+&#x20;                   <p class="text-white/80 text-sm mt-1">Ten un acceso directo en tu móvil</p>
+
+&#x20;                   <button id="close-instructions-modal-btn" class="absolute top-3 right-3 text-white/70 hover:text-white transition-colors">
+
+&#x20;                       <i data-lucide="x" class="w-6 h-6"></i>
+
+&#x20;                   </button>
+
+&#x20;               </div>
+
+&#x20;               <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+&#x20;                   <!-- Columna iPhone -->
+
+&#x20;                   <div class="bg-white p-5 rounded-xl border border-slate-200">
+
+&#x20;                       <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+
+&#x20;                           <i data-lucide="apple" class="w-5 h-5 mr-2 text-slate-500"></i>
+
+&#x20;                           <span>Para iPhone / iPad</span>
+
+&#x20;                       </h3>
+
+&#x20;                       <ol class="space-y-3 text-slate-600 text-sm">
+
+&#x20;                           <li class="flex items-start"><span class="font-bold text-cyan-600 mr-2">1.</span><span>Toca el ícono de <strong>Compartir</strong> <i data-lucide="square-arrow-up" class="inline-block w-4 h-4 -mt-0.5"></i> en Safari.</span></li>
+
+&#x20;                           <li class="flex items-start"><span class="font-bold text-cyan-600 mr-2">2.</span><span>Busca y selecciona <strong>"Añadir a pantalla de inicio"</strong>.</span></li>
+
+&#x20;                           <li class="flex items-start"><span class="font-bold text-cyan-600 mr-2">3.</span><span>Confirma la acción tocando en <strong>"Añadir"</strong>.</span></li>
+
+&#x20;                       </ol>
+
+&#x20;                   </div>
+
+&#x20;                   <!-- Columna Android -->
+
+&#x20;                   <div class="bg-white p-5 rounded-xl border border-slate-200">
+
+&#x20;                       <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+
+&#x20;                           <i data-lucide="smartphone" class="w-5 h-5 mr-2 text-slate-500"></i>
+
+&#x20;                           <span>Para Android</span>
+
+&#x20;                       </h3>
+
+&#x20;                       <ol class="space-y-3 text-slate-600 text-sm">
+
+&#x20;                           <li class="flex items-start"><span class="font-bold text-cyan-600 mr-2">1.</span><span>Toca el menú de <strong>tres puntos</strong> <i data-lucide="more-vertical" class="inline-block w-4 h-4 -mt-0.5"></i> en Chrome.</span></li>
+
+&#x20;                           <li class="flex items-start"><span class="font-bold text-cyan-600 mr-2">2.</span><span>Selecciona <strong>"Instalar aplicación"</strong> o "Añadir a p. de inicio".</span></li>
+
+&#x20;                           <li class="flex items-start"><span class="font-bold text-cyan-600 mr-2">3.</span><span>Sigue las instrucciones para confirmar la instalación.</span></li>
+
+&#x20;                       </ol>
+
+&#x20;                   </div>
+
+&#x20;               </div>`;
+
+&#x20;           lucide.createIcons({
+
+&#x20;               context: instructionsModalContent
+
+&#x20;           });
+
+
+
+&#x20;           setupModal('install-instructions-modal', 'show-instructions-btn', '#close-instructions-modal-btn');
+
+&#x20;           setupModal('qr-modal', 'show-qr-btn', '#close-qr-modal-btn');
+
+&#x20;           setupModal('services-modal', 'services-btn', '#close-services-modal-btn');
+
+
+
+&#x20;           // Generar Código QR
+
+&#x20;           new QRCode(document.getElementById("qrcode"), {
+
+&#x20;               text: window.location.href,
+
+&#x20;               width: 192,
+
+&#x20;               height: 192,
+
+&#x20;               colorDark: "#1e293b",
+
+&#x20;               colorLight: "#ffffff",
+
+&#x20;               correctLevel: QRCode.CorrectLevel.H
+
+&#x20;           });
+
+&#x20;           
+
+&#x20;           // Lógica para compartir nativo
+
+&#x20;           const nativeShareBtn = document.getElementById('native-share-btn');
+
+&#x20;           if (navigator.share) {
+
+&#x20;               nativeShareBtn.addEventListener('click', async () => {
+
+&#x20;                   try {
+
+&#x20;                       await navigator.share({
+
+&#x20;                           title: 'Dr. Nelson Reyes - Tarjeta de Presentación',
+
+&#x20;                           text: 'Aquí tienes la tarjeta de contacto del Dr. Nelson Reyes.',
+
+&#x20;                           url: window.location.href,
+
+&#x20;                       });
+
+&#x20;                   } catch (err) {
+
+&#x20;                       console.error("Error al compartir:", err);
+
+&#x20;                   }
+
+&#x20;               });
+
+&#x20;           } else {
+
+&#x20;                nativeShareBtn.style.display = 'none'; // Ocultar si no es compatible
+
+&#x20;           }
+
+
+
+&#x20;           // Lógica para guardar contacto
+
+&#x20;           document.getElementById('save-contact-btn').addEventListener('click', () => {
+
+&#x20;               const vCardData = `BEGIN:VCARD\\nVERSION:3.0\\nFN:Dr. Nelson Reyes\\nORG:Clínica Dental\\nTITLE:Odontólogo\\nTEL;TYPE=WORK,VOICE:+593454756789\\nEMAIL:nelson.reyes@clinicadental.com\\nADR;TYPE=WORK:;;Av. Principal 123;Loja;;;Ecuador\\nPHOTO;TYPE=JPEG:https://i.postimg.cc/zfNsGRr8/Captura-de-pantalla-2025-10-07-093732.png\\nEND:VCARD`;
+
+&#x20;               const blob = new Blob(\[vCardData], { type: 'text/vcard;charset=utf-8' });
+
+&#x20;               const url = URL.createObjectURL(blob);
+
+&#x20;               const link = document.createElement('a');
+
+&#x20;               link.href = url;
+
+&#x20;               link.download = 'Dr\_Nelson\_Reyes.vcf';
+
+&#x20;               document.body.appendChild(link);
+
+&#x20;               link.click();
+
+&#x20;               document.body.removeChild(link);
+
+&#x20;               URL.revokeObjectURL(url);
+
+&#x20;           });
+
+&#x20;       });
+
+&#x20;   </script>
+
+</body>
+
+</html>
+
